@@ -1,0 +1,30 @@
+export const CAMPAIGN_DISCOUNT_TYPES = ["percentage", "fixed"] as const;
+
+export type CampaignDiscountType = (typeof CAMPAIGN_DISCOUNT_TYPES)[number];
+
+export interface Campaign {
+	id: string;
+	slug: string;
+	title: string;
+	description: string | null;
+	discountType: CampaignDiscountType;
+	discountValue: number;
+	totalQuantity: number;
+	remainingQuantity?: number;
+	startsAt: string;
+	expiresAt: string;
+	createdAt?: string;
+	updatedAt?: string;
+}
+
+export interface CreateCampaignPayload {
+	title: string;
+	description?: string | null;
+	discountType: CampaignDiscountType;
+	discountValue: number;
+	totalQuantity: number;
+	startsAt: string | Date;
+	expiresAt: string | Date;
+}
+
+export type CreateCampaignResponse = Campaign;

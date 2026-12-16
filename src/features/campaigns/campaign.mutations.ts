@@ -1,0 +1,41 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CreateCampaignPayload } from "./campaign.types";
+import { campaignService } from "./campaign.service";
+
+export const campaignKeys = {
+	all: ["campaigns"] as const,
+	lists: () => [...campaignKeys.all, "list"] as const,
+	detail: (id: string) => [...campaignKeys.all, "detail", id] as const,
+	publicBySlug: (slug: string) =>
+		[...campaignKeys.all, "public", slug] as const,
+};
+
+export function useCreateCampaignMutation() {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		meta: { skipGlobalError: true },
+		mutationFn: async (payload: CreateCampaignPayload) => {
+			const res = await campaignService.create(payload);
+
+			return {
+				campaign: res.data,
+				message: res.message,
+			};
+		},
+		onSuccess: ({ campaign }) => {
+			queryClient.invalidateQueries({ queryKey: campaignKeys.lists() });
+
+			if (campaign?.id) {
+				queryClient.invalidateQueries({
+					queryKey: campaignKeys.detail(campaign.id),
+				});
+			}
+			if (campaign?.slug) {
+				queryClient.invalidateQueries({
+					queryKey: campaignKeys.publicBySlug(campaign.slug),
+				});
+			}
+		},
+	});
+}
