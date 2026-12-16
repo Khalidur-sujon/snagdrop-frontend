@@ -10,6 +10,8 @@ export interface Campaign {
 	discountType: CampaignDiscountType;
 	discountValue: number;
 	totalQuantity: number;
+	claimedCount: number;
+	status: "active" | "expired" | "upcoming";
 	remainingQuantity?: number;
 	startsAt: string;
 	expiresAt: string;
@@ -28,3 +30,4 @@ export interface CreateCampaignPayload {
 }
 
 export type CreateCampaignResponse = Campaign;
+export type CampaignListResponse = Campaign[];

@@ -1,11 +1,11 @@
 import { api } from "@/lib/api";
 import { API_ENDPOINTS } from "@/lib/endpoints";
 import type { ApiResponse } from "@/types";
-import type {
+import {
 	Campaign,
 	CampaignListResponse,
 	CreateCampaignPayload,
-	UpdateCampaignPayload,
+	CreateCampaignResponse,
 } from "./campaign.types";
 
 export const campaignService = {
@@ -18,12 +18,12 @@ export const campaignService = {
 	// 	return res.data;
 	// },
 
-	// getAll: async (): Promise<ApiResponse<CampaignListResponse>> => {
-	// 	const res = await api.get<ApiResponse<CampaignListResponse>>(
-	// 		API_ENDPOINTS.CAMPAIGNS.LIST,
-	// 	);
-	// 	return res.data;
-	// },
+	getAll: async (): Promise<ApiResponse<CampaignListResponse>> => {
+		const res = await api.get<ApiResponse<CampaignListResponse>>(
+			API_ENDPOINTS.CAMPAIGNS.LIST,
+		);
+		return res.data;
+	},
 
 	// getById: async (id: string): Promise<ApiResponse<Campaign>> => {
 	// 	const res = await api.get<ApiResponse<Campaign>>(
@@ -35,7 +35,7 @@ export const campaignService = {
 	create: async (
 		payload: CreateCampaignPayload,
 	): Promise<ApiResponse<Campaign>> => {
-		const res = await api.post<ApiResponse<Campaign>>(
+		const res = await api.post<ApiResponse<CreateCampaignResponse>>(
 			API_ENDPOINTS.CAMPAIGNS.CREATE,
 			payload,
 		);
