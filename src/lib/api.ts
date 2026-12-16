@@ -1,6 +1,14 @@
 import axios from "axios";
+import type { ApiErrorResponse, FieldValidationError } from "@/types";
 
 const TOKEN_KEY = "snagdrop_merchant_token";
+
+export interface ApiError extends Error {
+	status?: number;
+	errorType?: string;
+	fieldErrors: FieldValidationError[];
+	friendlyMessage: string;
+}
 
 export const authStorage = {
 	getToken: () => {
@@ -28,7 +36,6 @@ export const api = axios.create({
 	timeout: 10000,
 });
 
-// Attach JWT token automatically on merchant requests
 api.interceptors.request.use((config) => {
 	const token = authStorage.getToken();
 	if (token) {
@@ -37,18 +44,102 @@ api.interceptors.request.use((config) => {
 	return config;
 });
 
-// Handle expired/invalid token cleanly
+function extractFieldErrors(
+	details:
+		| FieldValidationError[]
+		| Record<string, unknown>
+		| null
+		| undefined,
+): FieldValidationError[] {
+	if (!Array.isArray(details)) return [];
+	return details.filter(
+		(item): item is FieldValidationError =>
+			typeof item === "object" &&
+			item !== null &&
+			typeof item.field === "string" &&
+			typeof item.message === "string",
+	);
+}
+
+function getFriendlyErrorMessage(
+	error: unknown,
+	fieldErrors: FieldValidationError[],
+): string {
+	if (!axios.isAxiosError<ApiErrorResponse>(error)) {
+		return "Something went wrong. Please try again.";
+	}
+
+	if (!error.response) {
+		return "Could not reach the server. Please check your connection and try again.";
+	}
+
+	const payload = error.response.data;
+
+	if (payload?.error?.type === "VALIDATION_ERROR" && fieldErrors.length > 0) {
+		return fieldErrors.map((f) => `${f.field}: ${f.message}`).join(", ");
+	}
+
+	if (
+		typeof payload?.message === "string" &&
+		payload.message.trim().length > 0
+	) {
+		return payload.message;
+	}
+
+	return "Request failed. Please try again.";
+}
+
 api.interceptors.response.use(
 	(response) => response,
 	(error) => {
+		const status = axios.isAxiosError<ApiErrorResponse>(error)
+			? error.response?.status
+			: undefined;
+
+		const payload = axios.isAxiosError<ApiErrorResponse>(error)
+			? error.response?.data
+			: undefined;
+
+		const fieldErrors = extractFieldErrors(payload?.error?.details);
+		const friendlyMessage = getFriendlyErrorMessage(error, fieldErrors);
+
 		if (
-			error.response?.status === 401 &&
+			status === 401 &&
 			typeof window !== "undefined" &&
 			window.location.pathname.startsWith("/dashboard")
 		) {
 			authStorage.clearToken();
 			window.location.href = "/login";
 		}
-		return Promise.reject(error);
+
+		const enrichedError = error as ApiError;
+		enrichedError.status = status;
+		enrichedError.errorType = payload?.error?.type;
+		enrichedError.fieldErrors = fieldErrors;
+		enrichedError.friendlyMessage = friendlyMessage;
+
+		return Promise.reject(enrichedError);
 	},
 );
+
+export function getErrorMessage(
+	error: unknown,
+	fallback = "Something went wrong. Please try again.",
+): string {
+	if (axios.isAxiosError<{ message?: string | string[] }>(error)) {
+		const msg = error.response?.data?.message;
+		if (Array.isArray(msg)) {
+			return msg[0] || fallback;
+		}
+		if (typeof msg === "string" && msg.trim()) {
+			return msg;
+		}
+		return error.message || fallback;
+	}
+
+	if (error instanceof Error && error.message) {
+		return error.message;
+	}
+
+	return fallback;
+}

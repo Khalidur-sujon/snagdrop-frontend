@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Geist } from "next/font/google";
+import { Toaster } from "sonner";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
-const jakarta = Plus_Jakarta_Sans({
-	subsets: ["latin"],
-	variable: "--font-sans",
-	display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ["latin"],
@@ -29,10 +27,11 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${jakarta.variable} ${jetbrainsMono.variable}`}
+			className={cn(jetbrainsMono.variable, "font-sans", geist.variable)}
 		>
 			<body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-emerald-100 selection:text-emerald-900">
 				<Providers>{children}</Providers>
+				<Toaster richColors position="top-right" />
 			</body>
 		</html>
 	);
