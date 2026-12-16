@@ -1,33 +1,70 @@
 "use client";
 
 import React from "react";
-import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
+import type {
+	FieldError,
+	FieldErrorsImpl,
+	Merge,
+	UseFormRegisterReturn,
+} from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+export interface FormFieldOption {
+	label: string;
+	value: string;
+}
+
+type FormFieldError =
+	| FieldError
+	| Merge<FieldError, FieldErrorsImpl<Record<string, unknown>>>;
 
 interface FormFieldProps {
 	id: string;
 	label: string;
+	as?: "input" | "select" | "textarea";
 	type?: React.HTMLInputTypeAttribute;
 	placeholder?: string;
 	autoComplete?: string;
+	rows?: number;
+	min?: number | string;
+	max?: number | string;
+	step?: number | string;
+	options?: FormFieldOption[];
 	icon?: React.ReactNode;
 	rightElement?: React.ReactNode;
 	registration: UseFormRegisterReturn;
-	error?: FieldError;
+	error?: FormFieldError;
+	inputClassName?: string;
 }
 
 function FormField({
 	id,
 	label,
+	as = "input",
 	type = "text",
 	placeholder,
 	autoComplete,
+	rows = 3,
+	min,
+	max,
+	step,
+	options = [],
 	icon,
 	rightElement,
 	registration,
 	error,
+	inputClassName = "",
 }: FormFieldProps) {
+	const errorMessage =
+		typeof error?.message === "string" ? error.message : undefined;
+
+	const sharedClassName = `w-full rounded-xl border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-600 focus-visible:ring-emerald-500/20 ${
+		icon ? "pl-10" : "pl-3.5"
+	} ${rightElement ? "pr-10" : "pr-3.5"} ${
+		as === "textarea" ? "py-3" : "h-11"
+	} ${inputClassName}`;
+
 	return (
 		<div className="space-y-1.5">
 			<Label
@@ -38,29 +75,63 @@ function FormField({
 			</Label>
 			<div className="relative">
 				{icon && (
-					<span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400">
+					<span
+						className={`pointer-events-none absolute left-3.5 text-slate-400 ${
+							as === "textarea"
+								? "top-3.5"
+								: "top-1/2 -translate-y-1/2"
+						}`}
+					>
 						{icon}
 					</span>
 				)}
-				<Input
-					id={id}
-					type={type}
-					autoComplete={autoComplete}
-					placeholder={placeholder}
-					{...registration}
-					className={`h-11 rounded-xl border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-600 focus-visible:ring-emerald-500/20 ${
-						icon ? "pl-10" : "pl-3.5"
-					} ${rightElement ? "pr-10" : "pr-3.5"}`}
-				/>
+
+				{as === "select" ? (
+					<select
+						id={id}
+						aria-invalid={Boolean(error)}
+						{...registration}
+						className={`${sharedClassName} border px-3.5 transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
+					>
+						{options.map((option) => (
+							<option key={option.value} value={option.value}>
+								{option.label}
+							</option>
+						))}
+					</select>
+				) : as === "textarea" ? (
+					<textarea
+						id={id}
+						rows={rows}
+						placeholder={placeholder}
+						aria-invalid={Boolean(error)}
+						{...registration}
+						className={`${sharedClassName} border px-3.5 transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
+					/>
+				) : (
+					<Input
+						id={id}
+						type={type}
+						autoComplete={autoComplete}
+						placeholder={placeholder}
+						min={min}
+						max={max}
+						step={step}
+						aria-invalid={Boolean(error)}
+						{...registration}
+						className={sharedClassName}
+					/>
+				)}
+
 				{rightElement && (
 					<div className="absolute top-1/2 right-3 -translate-y-1/2">
 						{rightElement}
 					</div>
 				)}
 			</div>
-			{error && (
+			{errorMessage && (
 				<p className="text-xs font-medium text-red-600">
-					{error.message}
+					{errorMessage}
 				</p>
 			)}
 		</div>
