@@ -1,0 +1,244 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+	AlertCircle,
+	Check,
+	CheckCircle2,
+	Clock,
+	Copy,
+	MapPin,
+	ShieldCheck,
+	Ticket,
+} from "lucide-react";
+
+export interface ClaimedVoucherData {
+	code: string;
+	claimedAt: string;
+	expiresAt: string;
+	status: "ACTIVE" | "REDEEMED";
+	customerName?: string;
+}
+
+export interface WelcomeCampaignData {
+	slug: string;
+	merchantName: string;
+	location: string;
+	title: string;
+	description: string;
+	discountBadge: string;
+	totalVouchers: number;
+	remainingVouchers: number;
+	expiresAt: string;
+	status: "ACTIVE" | "EXPIRED" | "SOLD_OUT";
+	terms: string;
+}
+
+interface WelcomeCampaignViewProps {
+	campaign: WelcomeCampaignData;
+	claimedVoucher: ClaimedVoucherData | null;
+	claiming: boolean;
+	claimError: string | null;
+	onClaim: () => Promise<void> | void;
+}
+
+export function WelcomeCampaignView({
+	campaign,
+	claimedVoucher,
+	claiming,
+	claimError,
+	onClaim,
+}: WelcomeCampaignViewProps) {
+	const [copied, setCopied] = useState(false);
+
+	const remaining = Math.max(0, campaign.remainingVouchers ?? 0);
+	const isSoldOut = campaign.status === "SOLD_OUT" || remaining === 0;
+	const isExpired = campaign.status === "EXPIRED";
+	const isLowStock = !isSoldOut && remaining > 0 && remaining <= 10;
+
+	const formattedExpiry = campaign.expiresAt
+		? new Date(campaign.expiresAt).toLocaleDateString("en-US", {
+				month: "short",
+				day: "numeric",
+				year: "numeric",
+			})
+		: "Soon";
+
+	async function handleCopyCode() {
+		if (!claimedVoucher?.code) return;
+		try {
+			await navigator.clipboard.writeText(claimedVoucher.code);
+			setCopied(true);
+			setTimeout(() => setCopied(false), 2000);
+		} catch {
+			setCopied(false);
+		}
+	}
+
+	return (
+		<div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8">
+			{/* Merchant & Status Header */}
+			<div className="flex flex-wrap items-start justify-between gap-3">
+				<div>
+					<p className="text-xs font-bold uppercase tracking-wider text-[#059669]">
+						{campaign.merchantName}
+					</p>
+					<div className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+						<MapPin className="h-3.5 w-3.5 text-slate-400" />
+						<span>{campaign.location}</span>
+					</div>
+				</div>
+
+				{claimedVoucher ? (
+					<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-[#047857] ring-1 ring-inset ring-emerald-600/20">
+						<CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
+						Claimed
+					</span>
+				) : isExpired ? (
+					<span className="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-600/20">
+						Expired
+					</span>
+				) : isSoldOut ? (
+					<span className="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
+						Fully Claimed
+					</span>
+				) : (
+					<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-[#047857] ring-1 ring-inset ring-emerald-600/20">
+						<span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+						{campaign.discountBadge}
+					</span>
+				)}
+			</div>
+
+			{/* Offer Title & Description */}
+			<h1 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+				{campaign.title}
+			</h1>
+			<p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+				{campaign.description}
+			</p>
+
+			{/* Availability & Expiry Strip */}
+			<div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+				<div>
+					<p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+						Availability
+					</p>
+					<p
+						className={`mt-1 text-sm font-bold ${
+							isSoldOut
+								? "text-red-600"
+								: isLowStock
+									? "text-amber-600"
+									: "text-slate-900"
+						}`}
+					>
+						{isSoldOut
+							? "0 vouchers left"
+							: `${remaining} of ${campaign.totalVouchers} left`}
+					</p>
+				</div>
+
+				<div>
+					<p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+						Valid Until
+					</p>
+					<p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+						<Clock className="h-4 w-4 text-slate-400" />
+						<span>{formattedExpiry}</span>
+					</p>
+				</div>
+			</div>
+
+			{/* Perforated Ticket Divider */}
+			<div className="relative my-6 flex items-center">
+				<div className="h-px flex-1 border-t border-dashed border-slate-300" />
+				<span className="mx-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+					<Ticket className="h-3.5 w-3.5 text-[#059669]" />
+					{claimedVoucher ? "Your Voucher Code" : "Instant Pass"}
+				</span>
+				<div className="h-px flex-1 border-t border-dashed border-slate-300" />
+			</div>
+
+			{/* Claimed Ticket vs Direct Claim Button */}
+			{claimedVoucher ? (
+				<div className="rounded-2xl border-2 border-dashed border-emerald-500/60 bg-emerald-50/50 p-5 text-center">
+					<p className="text-xs font-semibold uppercase tracking-wider text-[#047857]">
+						Show this code at the counter
+					</p>
+
+					<div className="mt-3 flex items-center justify-center gap-3">
+						<span className="font-mono text-2xl font-extrabold tracking-[0.18em] text-slate-900 sm:text-3xl">
+							{claimedVoucher.code}
+						</span>
+
+						<button
+							type="button"
+							onClick={handleCopyCode}
+							className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-emerald-50 active:scale-[0.98]"
+						>
+							{copied ? (
+								<>
+									<Check className="h-4 w-4 text-[#059669]" />
+									<span className="text-[#047857]">
+										Copied
+									</span>
+								</>
+							) : (
+								<>
+									<Copy className="h-4 w-4 text-slate-600" />
+									<span>Copy</span>
+								</>
+							)}
+						</button>
+					</div>
+
+					<p className="mt-3 text-xs text-slate-600">
+						Single-use digital voucher. Merchant staff will mark it
+						redeemed at checkout.
+					</p>
+				</div>
+			) : (
+				<div>
+					{claimError && (
+						<div className="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+							<AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+							<span>{claimError}</span>
+						</div>
+					)}
+
+					<button
+						type="button"
+						onClick={onClaim}
+						disabled={claiming || isSoldOut || isExpired}
+						className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-6 py-3.5 text-base font-bold text-white shadow-sm transition-all duration-150 hover:bg-[#047857] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+					>
+						{claiming ? (
+							<>
+								<span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+								<span>Generating Voucher...</span>
+							</>
+						) : isExpired ? (
+							<span>Offer Expired</span>
+						) : isSoldOut ? (
+							<span>No Vouchers Left</span>
+						) : (
+							<>
+								<Ticket className="h-5 w-5" />
+								<span>Claim Free Voucher</span>
+							</>
+						)}
+					</button>
+				</div>
+			)}
+
+			{/* Trust & Terms Footer */}
+			<div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
+				<div className="flex items-start gap-2">
+					<ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+					<p className="leading-relaxed">{campaign.terms}</p>
+				</div>
+			</div>
+		</div>
+	);
+}
