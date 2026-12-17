@@ -6,17 +6,18 @@ import {
 	CampaignListResponse,
 	CreateCampaignPayload,
 	CreateCampaignResponse,
+	LiveCampaignData,
 } from "./campaign.types";
 
 export const campaignService = {
-	// getPublicBySlug: async (
-	// 	slug: string,
-	// ): Promise<ApiResponse<Campaign>> => {
-	// 	const res = await api.get<ApiResponse<Campaign>>(
-	// 		API_ENDPOINTS.CAMPAIGNS.PUBLIC_BY_SLUG(slug),
-	// 	);
-	// 	return res.data;
-	// },
+	getPublicCampaignBySlug: async (
+		slug: string,
+	): Promise<ApiResponse<LiveCampaignData>> => {
+		const res = await api.get<ApiResponse<LiveCampaignData>>(
+			API_ENDPOINTS.CAMPAIGNS.PUBLIC_BY_SLUG(slug),
+		);
+		return res.data;
+	},
 
 	getAll: async (): Promise<ApiResponse<CampaignListResponse>> => {
 		const res = await api.get<ApiResponse<CampaignListResponse>>(

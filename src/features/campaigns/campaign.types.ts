@@ -29,5 +29,18 @@ export interface CreateCampaignPayload {
 	expiresAt: string | Date;
 }
 
+export interface LiveCampaignData {
+	campaignId: string;
+	merchantBusinessName: string;
+	title: string;
+	description: string;
+	discountValue: number;
+	discountType?: CampaignDiscountType;
+	expiresAt: string;
+	remainingVouchers: number;
+	status: string;
+	canClaim: boolean;
+}
+
 export type CreateCampaignResponse = Campaign;
 export type CampaignListResponse = Campaign[];

@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CampaignListResponse, CreateCampaignPayload } from "./campaign.types";
+import {
+	Campaign,
+	CampaignListResponse,
+	CreateCampaignPayload,
+	LiveCampaignData,
+} from "./campaign.types";
 import { campaignService } from "./campaign.service";
 
 export const campaignKeys = {
@@ -17,6 +22,17 @@ export function useCampaignsQuery() {
 			const res = await campaignService.getAll();
 			return res.data;
 		},
+	});
+}
+
+export function usePublicCampaignBySlugQuery(slug: string) {
+	return useQuery<LiveCampaignData>({
+		queryKey: campaignKeys.publicBySlug(slug),
+		queryFn: async () => {
+			const res = await campaignService.getPublicCampaignBySlug(slug);
+			return res.data;
+		},
+		enabled: Boolean(slug),
 	});
 }
 

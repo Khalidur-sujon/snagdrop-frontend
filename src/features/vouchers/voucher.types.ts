@@ -5,3 +5,26 @@ export interface ClaimedVoucherData {
 	status: "ACTIVE" | "REDEEMED";
 	customerName?: string;
 }
+
+export interface ClaimVoucherPayload {
+	campaignId: string;
+	name: string;
+	email: string;
+	phone: string;
+}
+
+export interface ClaimVoucherResponse {
+	code?: string;
+	campaignTitle?: string;
+	expiresAt?: string;
+}
+
+export interface VoucherSearchParams {
+	code?: string;
+}
+
+export interface LiveCustomerInfo {
+	name: string;
+	email: string;
+	phone: string;
+}
