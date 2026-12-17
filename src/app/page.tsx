@@ -79,7 +79,7 @@ export default function Home() {
 								</Link>
 
 								<Link
-									href="/campaigns/welcome-offer"
+									href="/campaigns/demo"
 									className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98]"
 								>
 									See Customer Claim View
