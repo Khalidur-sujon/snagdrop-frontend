@@ -34,3 +34,12 @@ export function formatCampaignExpiry(expiresAt?: string | null): string {
 		year: "numeric",
 	});
 }
+
+export function getStatusTextClass(status: string, canRedeem: boolean): string {
+	if (canRedeem) return "font-semibold text-[#047857]";
+	const upper = status.toUpperCase();
+	if (upper.startsWith("REDEEMED") || upper.startsWith("PAUSED")) {
+		return "font-semibold text-amber-800";
+	}
+	return "font-semibold text-red-700";
+}
