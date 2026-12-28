@@ -1,10 +1,16 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type ActionButtonSize = "sm" | "md" | "lg";
+export type ActionButtonVariant =
+	| "primary"
+	| "secondary"
+	| "outlined"
+	| "destructive";
 
 const SIZE_CLASSES: Record<ActionButtonSize, string> = {
 	sm: "h-9 px-3.5 text-xs",
@@ -12,8 +18,48 @@ const SIZE_CLASSES: Record<ActionButtonSize, string> = {
 	lg: "h-12 px-6 text-base sm:h-14 sm:px-8",
 };
 
+const VARIANT_CLASSES: Record<
+	ActionButtonVariant,
+	{
+		enabled: string;
+		disabled: string;
+		focus: string;
+		sheen?: string;
+	}
+> = {
+	primary: {
+		enabled:
+			"cursor-pointer bg-emerald-600 text-white shadow-emerald-900/10 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md hover:shadow-emerald-700/20 active:translate-y-0 active:scale-[0.985]",
+		disabled: "border-slate-200 bg-slate-200 text-slate-500",
+		focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2",
+		sheen: "via-white/20",
+	},
+	secondary: {
+		enabled:
+			"cursor-pointer bg-slate-100 text-slate-800 shadow-slate-900/5 hover:-translate-y-0.5 hover:bg-slate-200/90 hover:text-slate-900 hover:shadow-md active:translate-y-0 active:scale-[0.985]",
+		disabled: "border-slate-200 bg-slate-200 text-slate-500",
+		focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/50 focus-visible:ring-offset-2",
+		sheen: "via-white/40",
+	},
+	outlined: {
+		enabled:
+			"cursor-pointer border border-slate-200 bg-white text-slate-700 shadow-none hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 hover:shadow-xs active:translate-y-0 active:scale-[0.985]",
+		disabled: "border-slate-200 bg-slate-200 text-slate-500",
+		focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2",
+		sheen: "via-slate-200/40",
+	},
+	destructive: {
+		enabled:
+			"cursor-pointer border border-rose-200/80 bg-rose-50/70 text-rose-700 shadow-none hover:border-rose-300 hover:bg-rose-100/90 hover:text-rose-800 active:bg-rose-200/80 active:scale-[0.985]",
+		disabled: "border-rose-200/50 bg-rose-50/50 text-rose-400",
+		focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/30 focus-visible:ring-offset-2",
+	},
+};
+
 interface ActionButtonProps {
 	label: string;
+	href?: string;
+	variant?: ActionButtonVariant;
 	disabled?: boolean;
 	type?: "button" | "submit" | "reset";
 	size?: ActionButtonSize;
@@ -26,6 +72,8 @@ interface ActionButtonProps {
 
 export function ActionButton({
 	label,
+	href,
+	variant = "primary",
 	disabled = false,
 	type = "button",
 	size = "md",
@@ -35,27 +83,32 @@ export function ActionButton({
 	onClick,
 	className,
 }: ActionButtonProps) {
-	return (
-		<Button
-			type={type}
-			disabled={disabled}
-			onClick={onClick}
-			className={cn(
-				"group relative overflow-hidden rounded-xl font-bold shadow-sm transition-all duration-200 ease-out",
-				SIZE_CLASSES[size],
-				fullWidth ? "w-full" : "w-full sm:w-auto",
-				disabled
-					? "disabled:cursor-not-allowed disabled:pointer-events-auto disabled:select-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none"
-					: "cursor-pointer bg-emerald-600 text-white shadow-emerald-900/10 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md hover:shadow-emerald-700/20 active:translate-y-0 active:scale-[0.985]",
-				"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2",
-				className,
-			)}
-		>
+	const styles = VARIANT_CLASSES[variant];
+
+	const sharedClassName = cn(
+		"group relative inline-flex items-center justify-center overflow-hidden rounded-lg font-bold shadow-sm transition-all duration-200 ease-out",
+		SIZE_CLASSES[size],
+		fullWidth ? "w-full" : "w-full sm:w-auto",
+		disabled
+			? cn(
+					"pointer-events-none cursor-not-allowed select-none shadow-none",
+					styles.disabled,
+				)
+			: styles.enabled,
+		styles.focus,
+		className,
+	);
+
+	const content = (
+		<>
 			{/* Subtle premium sheen on hover */}
-			{!disabled && (
+			{!disabled && styles.sheen && (
 				<span
 					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 -translate-x-full from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+					className={cn(
+						"pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full",
+						styles.sheen,
+					)}
 				/>
 			)}
 
@@ -72,6 +125,38 @@ export function ActionButton({
 					</span>
 				)}
 			</span>
+		</>
+	);
+
+	if (href) {
+		if (disabled) {
+			return (
+				<span
+					aria-disabled="true"
+					role="link"
+					tabIndex={-1}
+					className={sharedClassName}
+				>
+					{content}
+				</span>
+			);
+		}
+
+		return (
+			<Link href={href} className={sharedClassName}>
+				{content}
+			</Link>
+		);
+	}
+
+	return (
+		<Button
+			type={type}
+			disabled={disabled}
+			onClick={onClick}
+			className={sharedClassName}
+		>
+			{content}
 		</Button>
 	);
 }
