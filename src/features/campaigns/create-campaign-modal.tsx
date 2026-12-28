@@ -67,6 +67,7 @@ export function CreateCampaignModal({
 				<div className="sm:col-span-2">
 					<FormField
 						id="title"
+						size="sm"
 						label="Title"
 						type="text"
 						placeholder="25% OFF Weekend Latte"
@@ -80,6 +81,7 @@ export function CreateCampaignModal({
 
 				<FormField
 					id="discountType"
+					size="sm"
 					label="Discount Type"
 					as="select"
 					icon={<Percent className="h-4 w-4" />}
@@ -93,6 +95,7 @@ export function CreateCampaignModal({
 				<div className="grid grid-cols-2 gap-3">
 					<FormField
 						id="discountValue"
+						size="sm"
 						label="Discount Value"
 						type="number"
 						min={1}
@@ -106,6 +109,7 @@ export function CreateCampaignModal({
 
 					<FormField
 						id="totalQuantity"
+						size="sm"
 						label="Total Quantity"
 						type="number"
 						min={1}
@@ -121,6 +125,7 @@ export function CreateCampaignModal({
 
 				<FormField
 					id="startsAt"
+					size="sm"
 					label="Starts At"
 					type="datetime-local"
 					icon={<Calendar className="h-4 w-4" />}
@@ -132,6 +137,7 @@ export function CreateCampaignModal({
 
 				<FormField
 					id="expiresAt"
+					size="sm"
 					label="Expires At"
 					type="datetime-local"
 					icon={<Calendar className="h-4 w-4" />}
@@ -144,6 +150,7 @@ export function CreateCampaignModal({
 				<div className="sm:col-span-2">
 					<FormField
 						id="description"
+						size="sm"
 						label="Description"
 						as="textarea"
 						rows={3}
@@ -157,22 +164,27 @@ export function CreateCampaignModal({
 				</div>
 
 				<DialogFooter className="flex flex-col-reverse gap-3 pt-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
-					<button
+					<ActionButton
 						type="button"
-						onClick={() => handleOpenChange(false)}
+						size="sm"
+						label="Cancel"
+						variant="outlined"
+						fullWidth={false}
 						disabled={isSubmitting}
-						className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 sm:w-auto"
-					>
-						Cancel
-					</button>
+						onClick={() => handleOpenChange(false)}
+						className="shrink-0 font-semibold"
+					/>
 
 					<ActionButton
 						type="submit"
+						size="sm"
 						label={
 							isSubmitting ? "Publishing..." : "Publish Campaign"
 						}
+						variant="primary"
+						fullWidth={false}
 						disabled={isSubmitting}
-						className="w-full shrink-0 sm:w-auto"
+						className="shrink-0"
 					/>
 				</DialogFooter>
 			</form>

@@ -6,6 +6,7 @@ import { Plus, ScanLine } from "lucide-react";
 import { CampaignList } from "@/features/campaigns/campaign-list";
 import { CreateCampaignModal } from "@/features/campaigns/create-campaign-modal";
 import { useCampaigns } from "@/features/campaigns/use-campaigns";
+import { ActionButton } from "@/components/ui/action-button";
 
 export default function DashboardPage() {
 	const { campaigns, summary, isLoading, isError, refetch } = useCampaigns();
@@ -44,22 +45,26 @@ export default function DashboardPage() {
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
-					<Link
+					<ActionButton
 						href="/dashboard/redeem"
-						className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-					>
-						<ScanLine className="h-4 w-4 text-[#059669]" />
-						<span>Redeem Voucher</span>
-					</Link>
+						label="Redeem Voucher"
+						variant="outlined"
+						size="sm"
+						fullWidth={false}
+						icon={<ScanLine className="h-4 w-4 text-[#059669]" />}
+						className="border-slate-300 font-semibold"
+					/>
 
-					<button
+					<ActionButton
 						type="button"
+						label="New Campaign"
+						variant="primary"
+						size="sm"
+						fullWidth={false}
+						icon={<Plus className="h-4 w-4" />}
 						onClick={() => setIsCreateModalOpen(true)}
-						className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#059669] px-4 py-2 text-sm font-bold text-white shadow-2xs transition-colors hover:bg-[#047857]"
-					>
-						<Plus className="h-4 w-4" />
-						<span>New Campaign</span>
-					</button>
+						className="bg-[#059669] hover:bg-[#047857]"
+					/>
 				</div>
 			</div>
 

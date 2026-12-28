@@ -53,9 +53,9 @@ export default function DashboardLayout({
 						variant="destructive"
 						size="sm"
 						fullWidth={false}
-						icon={<LogOut className="h-3.5 w-3.5" />}
+						icon={<LogOut className="h-4 w-4" />}
 						onClick={handleLogout}
-						className="rounded-lg font-semibold text-slate-600"
+						className="font-semibold text-slate-600"
 					/>
 				</NavbarActions>
 			</Navbar>

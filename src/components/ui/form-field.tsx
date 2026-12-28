@@ -19,6 +19,15 @@ type FormFieldError =
 	| FieldError
 	| Merge<FieldError, FieldErrorsImpl<Record<string, unknown>>>;
 
+export type FormFieldSize = "sm" | "md" | "lg" | "xl";
+
+const SIZE_CLASSES: Record<FormFieldSize, string> = {
+	sm: "h-9 px-3.5 text-xs",
+	md: "h-11 px-4 text-sm sm:h-12 sm:px-6 sm:text-[15px]",
+	lg: "h-12 px-6 text-base sm:h-14 sm:px-8",
+	xl: "h-14 px-6 text-base sm:h-16 sm:px-8 sm:text-lg",
+};
+
 interface FormFieldProps {
 	id: string;
 	label: string;
@@ -30,6 +39,7 @@ interface FormFieldProps {
 	min?: number | string;
 	max?: number | string;
 	step?: number | string;
+	size?: FormFieldSize;
 	options?: FormFieldOption[];
 	icon?: React.ReactNode;
 	rightElement?: React.ReactNode;
@@ -49,6 +59,7 @@ function FormField({
 	min,
 	max,
 	step,
+	size = "md",
 	options = [],
 	icon,
 	rightElement,
@@ -59,10 +70,10 @@ function FormField({
 	const errorMessage =
 		typeof error?.message === "string" ? error.message : undefined;
 
-	const sharedClassName = `w-full rounded-xl border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-600 focus-visible:ring-emerald-500/20 ${
-		icon ? "pl-10" : "pl-3.5"
-	} ${rightElement ? "pr-10" : "pr-3.5"} ${
-		as === "textarea" ? "py-3" : "h-11"
+	const sharedClassName = `w-full rounded-xl border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-600 focus-visible:ring-emerald-500/20 ${
+		SIZE_CLASSES[size]
+	} ${icon ? "pl-10" : ""} ${rightElement ? "pr-10" : ""} ${
+		as === "textarea" ? "h-auto py-3" : ""
 	} ${inputClassName}`;
 
 	return (
@@ -91,7 +102,7 @@ function FormField({
 						id={id}
 						aria-invalid={Boolean(error)}
 						{...registration}
-						className={`${sharedClassName} border px-3.5 transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
+						className={`${sharedClassName} border transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
 					>
 						{options.map((option) => (
 							<option key={option.value} value={option.value}>
@@ -106,7 +117,7 @@ function FormField({
 						placeholder={placeholder}
 						aria-invalid={Boolean(error)}
 						{...registration}
-						className={`${sharedClassName} border px-3.5 transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
+						className={`${sharedClassName} resize-none border  transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none`}
 					/>
 				) : (
 					<Input

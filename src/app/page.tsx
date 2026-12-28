@@ -63,20 +63,25 @@ export default function Home() {
 							</p>
 
 							<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-								<Link
+								<ActionButton
 									href="/register"
-									className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#059669] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#047857] active:scale-[0.98]"
-								>
-									<span>Create Your First Campaign</span>
-									<ArrowRight className="h-4 w-4" />
-								</Link>
+									label="Create Your First Campaign"
+									variant="primary"
+									size="md"
+									fullWidth={false}
+									icon={<ArrowRight className="h-4 w-4" />}
+									iconPosition="right"
+									className="min-h-11.5 bg-[#059669] px-6 font-semibold hover:bg-[#047857]"
+								/>
 
-								<Link
+								<ActionButton
 									href="/campaigns/demo"
-									className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98]"
-								>
-									See Customer Claim View
-								</Link>
+									label="See Customer Claim View"
+									variant="outlined"
+									size="md"
+									fullWidth={false}
+									className="min-h-11.5 border-slate-300 px-5 font-semibold hover:border-slate-400"
+								/>
 							</div>
 
 							<div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
@@ -283,13 +288,16 @@ export default function Home() {
 							</p>
 						</div>
 
-						<Link
+						<ActionButton
 							href="/register"
-							className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#064E3B] transition-all duration-150 hover:bg-emerald-50 active:scale-[0.98]"
-						>
-							<span>Get Started Free</span>
-							<ArrowRight className="h-4 w-4" />
-						</Link>
+							label="Get Started Free"
+							variant="secondary"
+							size="md"
+							fullWidth={false}
+							icon={<ArrowRight className="h-4 w-4" />}
+							iconPosition="right"
+							className="min-h-11.5 shrink-0 bg-white px-6 rounded-xl text-[#064E3B] hover:bg-emerald-50 hover:text-[#064E3B]"
+						/>
 					</div>
 				</section>
 			</main>

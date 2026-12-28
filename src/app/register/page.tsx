@@ -77,6 +77,7 @@ export default function RegisterPage() {
 
 							<FormField
 								id="name"
+								size="sm"
 								label="Your Full Name"
 								autoComplete="name"
 								placeholder="Kasami Brewster"
@@ -87,6 +88,7 @@ export default function RegisterPage() {
 
 							<FormField
 								id="businessName"
+								size="sm"
 								label="Business / Store Name"
 								autoComplete="organization"
 								placeholder="Brew & Bean Roastery"
@@ -97,6 +99,7 @@ export default function RegisterPage() {
 
 							<FormField
 								id="email"
+								size="sm"
 								label="Business Email"
 								type="email"
 								autoComplete="email"
@@ -108,6 +111,7 @@ export default function RegisterPage() {
 
 							<FormField
 								id="password"
+								size="sm"
 								label="Password"
 								type={showPassword ? "text" : "password"}
 								autoComplete="new-password"
@@ -137,6 +141,7 @@ export default function RegisterPage() {
 
 							<ActionButton
 								type="submit"
+								size="sm"
 								label="Create Merchant Account"
 								disabled={isSubmitting}
 								className="mt-2 sm:mt-3"

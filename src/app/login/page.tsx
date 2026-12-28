@@ -68,6 +68,7 @@ export default function LoginPage() {
 
 							<FormField
 								id="email"
+								size="sm"
 								label="Business Email"
 								type="email"
 								autoComplete="email"
@@ -81,6 +82,7 @@ export default function LoginPage() {
 
 							<FormField
 								id="password"
+								size="sm"
 								label="Password"
 								type={showPassword ? "text" : "password"}
 								autoComplete="current-password"
@@ -99,7 +101,7 @@ export default function LoginPage() {
 												? "Hide password"
 												: "Show password"
 										}
-										className="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:cursor-pointer hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 sm:h-8 sm:w-8"
+										className="flex h-7 w-7  items-center justify-center rounded-md text-slate-400 transition-colors hover:cursor-pointer hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 sm:h-8 sm:w-8"
 									>
 										{showPassword ? (
 											<EyeOff className="h-4 w-4" />
@@ -112,6 +114,7 @@ export default function LoginPage() {
 
 							<ActionButton
 								type="submit"
+								size="sm"
 								label="Sign In"
 								disabled={isSubmitting}
 								className="mt-2 sm:mt-3"

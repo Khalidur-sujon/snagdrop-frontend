@@ -63,14 +63,15 @@ export function VoucherSearchForm({
 
 				<ActionButton
 					type="submit"
+					size="sm"
 					label={loading ? "Searching" : "Search"}
 					disabled={loading}
 					fullWidth={false}
 					icon={
 						loading ? (
-							<Loader2 className="h-3.5 w-3.5 animate-spin" />
+							<Loader2 className="h-4 w-4 animate-spin" />
 						) : (
-							<Search className="h-3.5 w-3.5" />
+							<Search className="h-4 w-4" />
 						)
 					}
 					className="h-11 shrink-0 rounded-xl px-6 text-xs uppercase tracking-wider sm:h-11 sm:w-32 sm:px-6 sm:text-xs"
