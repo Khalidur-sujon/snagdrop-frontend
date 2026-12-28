@@ -14,6 +14,7 @@ import FormField from "@/components/ui/form-field";
 import { ActionButton } from "@/components/ui/action-button";
 import { AuthFooterPrompt } from "@/components/ui/auth-footer";
 import { useLogin } from "@/features/auth/use-login";
+import { Navbar, NavbarActions, NavbarBrand } from "@/components/ui/navbar";
 
 export default function LoginPage() {
 	const {
@@ -30,27 +31,9 @@ export default function LoginPage() {
 	return (
 		<div className="flex min-h-dvh flex-col overflow-x-hidden bg-slate-50 text-slate-900">
 			{/* Top Bar */}
-			<header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-				<div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8">
-					<Link
-						href="/"
-						className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100/70 hover:text-slate-900 sm:gap-2 sm:px-2.5 sm:text-sm"
-					>
-						<ArrowLeft className="h-4 w-4 shrink-0" />
-						<span className="whitespace-nowrap">Back to Home</span>
-					</Link>
-
-					<Link
-						href="/"
-						className="flex shrink-0 items-center gap-1.5 rounded-lg py-1 text-sm font-bold tracking-tight text-slate-900 transition-opacity hover:opacity-90 sm:gap-2 sm:text-base"
-					>
-						<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs sm:h-8 sm:w-8">
-							<Ticket className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-						</span>
-						<span className="whitespace-nowrap">SnagDrop</span>
-					</Link>
-				</div>
-			</header>
+			<Navbar>
+				<NavbarBrand />
+			</Navbar>
 
 			{/* Form Container */}
 			<main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-3 py-4 sm:max-w-lg sm:px-6 sm:py-8 md:py-10 lg:py-12">
