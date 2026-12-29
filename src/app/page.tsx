@@ -1,20 +1,40 @@
-import Link from "next/link";
-import {
-	ArrowRight,
-	CheckCircle2,
-	Clock,
-	ShieldCheck,
-	Smartphone,
-	Sparkles,
-	Ticket,
-} from "lucide-react";
+import type { Metadata } from "next";
 import { Navbar, NavbarActions, NavbarBrand } from "@/components/ui/navbar";
 import { ActionButton } from "@/components/ui/action-button";
+import { LANDING_META } from "@/components/landing/landing.data";
+import {
+	BottomCtaSection,
+	HeroSection,
+	HowItWorksSection,
+	LandingFooter,
+	ValuePillarsSection,
+} from "@/components/landing/landing-sections";
+import { FaqSection } from "@/components/landing/faq-section";
+
+export const metadata: Metadata = {
+	title: LANDING_META.title,
+	description: LANDING_META.description,
+	openGraph: {
+		title: LANDING_META.title,
+		description: LANDING_META.description,
+		siteName: LANDING_META.siteName,
+		type: "website",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: LANDING_META.title,
+		description: LANDING_META.description,
+	},
+};
 
 export default function Home() {
 	return (
-		<div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
-			{/* Top Navbar */}
+		<div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 top-0 z-0 h-130 bg-[radial-gradient(ellipse_65%_55%_at_50%_-10%,rgba(5,150,105,0.11),transparent)]"
+			/>
+
 			<Navbar>
 				<NavbarBrand />
 				<NavbarActions>
@@ -35,286 +55,15 @@ export default function Home() {
 				</NavbarActions>
 			</Navbar>
 
-			<main className="flex-1">
-				{/* Hero Section */}
-				<section className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24">
-					<div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-						{/* Left Copy & CTA */}
-						<div className="lg:col-span-7">
-							<div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-1 text-xs font-semibold text-[#047857]">
-								<Sparkles className="h-3.5 w-3.5 text-[#059669]" />
-								<span>
-									Instant Digital Vouchers for Merchants
-								</span>
-							</div>
-
-							<h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
-								Turn promotional deals into{" "}
-								<span className="text-[#059669]">
-									instant digital vouchers.
-								</span>
-							</h1>
-
-							<p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-								Create a discount campaign in seconds, share a
-								single link with your audience, and verify
-								unique voucher codes right at your counter
-								without paper slips or app downloads.
-							</p>
-
-							<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-								<ActionButton
-									href="/register"
-									label="Create Your First Campaign"
-									variant="primary"
-									size="md"
-									fullWidth={false}
-									icon={<ArrowRight className="h-4 w-4" />}
-									iconPosition="right"
-									className="min-h-11.5 bg-[#059669] px-6 font-semibold hover:bg-[#047857]"
-								/>
-
-								<ActionButton
-									href="/campaigns/demo"
-									label="See Customer Claim View"
-									variant="outlined"
-									size="md"
-									fullWidth={false}
-									className="min-h-11.5 border-slate-300 px-5 font-semibold hover:border-slate-400"
-								/>
-							</div>
-
-							<div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
-								<span className="inline-flex items-center gap-1.5">
-									<CheckCircle2 className="h-4 w-4 text-[#059669]" />
-									No app install for customers
-								</span>
-								<span className="inline-flex items-center gap-1.5">
-									<CheckCircle2 className="h-4 w-4 text-[#059669]" />
-									One-time code redemption
-								</span>
-							</div>
-						</div>
-
-						{/* Right Live Visual Proof: Ticket Card */}
-						<div className="lg:col-span-5">
-							<div className="mx-auto max-w-sm rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/60 transition-transform duration-200 hover:-translate-y-0.5">
-								<div className="flex items-center justify-between gap-2">
-									<div>
-										<p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-											Merchant Offer
-										</p>
-										<h2 className="mt-0.5 text-base font-bold text-slate-900">
-											Brew &amp; Bean Roastery
-										</h2>
-									</div>
-
-									<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-[#047857] ring-1 ring-inset ring-emerald-600/20">
-										<span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
-										Valid
-									</span>
-								</div>
-
-								<div className="mt-5 rounded-xl bg-emerald-50/70 p-4 ring-1 ring-inset ring-emerald-200/70">
-									<p className="text-xs font-semibold uppercase tracking-wide text-[#047857]">
-										Customer Reward
-									</p>
-									<p className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
-										20% OFF Any Artisanal Brew
-									</p>
-									<p className="mt-1 text-xs text-slate-600">
-										Valid for dine-in and takeaway orders at
-										the main counter.
-									</p>
-								</div>
-
-								{/* Perforated Ticket Divider */}
-								<div className="relative my-5 flex items-center">
-									<div className="h-px flex-1 border-t border-dashed border-slate-300" />
-									<span className="mx-3 text-[11px] font-medium uppercase tracking-widest text-slate-400">
-										Voucher Pass
-									</span>
-									<div className="h-px flex-1 border-t border-dashed border-slate-300" />
-								</div>
-
-								<div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center">
-									<p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-										Unique Redemption Code
-									</p>
-									<p className="mt-1 font-mono text-xl font-bold tracking-widest text-slate-900">
-										SNAG-89X2
-									</p>
-								</div>
-
-								<div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-									<span className="inline-flex items-center gap-1">
-										<Clock className="h-3.5 w-3.5 text-slate-400" />
-										Expires in 4 days
-									</span>
-									<span className="font-medium text-slate-700">
-										142 / 200 claimed
-									</span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				{/* How It Works (3 Simple Steps) */}
-				<section className="border-y border-slate-200/80 bg-white py-16 sm:py-20">
-					<div className="mx-auto max-w-6xl px-4 sm:px-6">
-						<div className="max-w-xl">
-							<p className="text-xs font-bold uppercase tracking-wider text-[#059669]">
-								How It Works
-							</p>
-							<h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-								From idea to counter redemption in three steps.
-							</h2>
-						</div>
-
-						<div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-							<div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6">
-								<span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 font-mono text-sm font-bold text-[#047857]">
-									01
-								</span>
-								<h3 className="mt-4 text-lg font-bold text-slate-900">
-									Create a Deal
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-slate-600">
-									Set your offer title, discount details,
-									total voucher supply, and expiry window from
-									your merchant dashboard.
-								</p>
-							</div>
-
-							<div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6">
-								<span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 font-mono text-sm font-bold text-[#047857]">
-									02
-								</span>
-								<h3 className="mt-4 text-lg font-bold text-slate-900">
-									Share One Link
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-slate-600">
-									Drop your public campaign link on social
-									posts, chats, or QR standees. Customers
-									claim a code on their phone immediately.
-								</p>
-							</div>
-
-							<div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6">
-								<span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 font-mono text-sm font-bold text-[#047857]">
-									03
-								</span>
-								<h3 className="mt-4 text-lg font-bold text-slate-900">
-									Verify &amp; Redeem
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-slate-600">
-									Look up the customer&apos;s code at
-									checkout, check its live status, and confirm
-									redemption with a single click.
-								</p>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				{/* Core Value Pillars */}
-				<section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-					<div className="max-w-xl">
-						<p className="text-xs font-bold uppercase tracking-wider text-[#059669]">
-							Built for Real Counters
-						</p>
-						<h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-							Clear rules, zero friction for busy teams.
-						</h2>
-					</div>
-
-					<div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-						<div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
-							<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
-								<ShieldCheck className="h-5 w-5" />
-							</div>
-							<h3 className="mt-4 text-base font-bold text-slate-900">
-								Single-Use Protection
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-slate-600">
-								Every claimed voucher is tracked reliably so
-								once a code is redeemed, it cannot be reused or
-								double-claimed.
-							</p>
-						</div>
-
-						<div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
-							<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
-								<Smartphone className="h-5 w-5" />
-							</div>
-							<h3 className="mt-4 text-base font-bold text-slate-900">
-								Mobile-First Claim Flow
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-slate-600">
-								Customers open your link in any mobile browser
-								and get a clean, easy-to-read voucher pass
-								without signing up or installing apps.
-							</p>
-						</div>
-
-						<div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
-							<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
-								<Ticket className="h-5 w-5" />
-							</div>
-							<h3 className="mt-4 text-base font-bold text-slate-900">
-								Instant Status Clarity
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-slate-600">
-								Staff immediately see whether a voucher is
-								valid, already redeemed, or expired—cutting down
-								awkward counter confusion.
-							</p>
-						</div>
-					</div>
-				</section>
-
-				{/* Bottom Call-to-Action */}
-				<section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
-					<div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#064E3B] px-6 py-10 text-white shadow-md sm:flex-row sm:items-center sm:px-10 sm:py-12">
-						<div>
-							<h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-								Ready to run a cleaner promotion?
-							</h2>
-							<p className="mt-2 max-w-lg text-sm leading-relaxed text-emerald-100/90 sm:text-base">
-								Set up your merchant account in minutes and
-								launch your first shareable voucher campaign
-								today.
-							</p>
-						</div>
-
-						<ActionButton
-							href="/register"
-							label="Get Started Free"
-							variant="secondary"
-							size="md"
-							fullWidth={false}
-							icon={<ArrowRight className="h-4 w-4" />}
-							iconPosition="right"
-							className="min-h-11.5 shrink-0 bg-white px-6 rounded-xl text-[#064E3B] hover:bg-emerald-50 hover:text-[#064E3B]"
-						/>
-					</div>
-				</section>
+			<main className="relative z-10 flex-1">
+				<HeroSection />
+				<HowItWorksSection />
+				<ValuePillarsSection />
+				<FaqSection />
+				<BottomCtaSection />
 			</main>
 
-			{/* Minimal Footer */}
-			<footer className="border-t border-slate-200/80 bg-white py-6">
-				<div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
-					<div className="flex items-center gap-2 font-semibold text-slate-700">
-						<span className="h-2 w-2 rounded-full bg-[#059669]" />
-						<span>SnagDrop</span>
-					</div>
-					<p>
-						Digital voucher creation &amp; counter redemption for
-						merchants.
-					</p>
-				</div>
-			</footer>
+			<LandingFooter />
 		</div>
 	);
 }
