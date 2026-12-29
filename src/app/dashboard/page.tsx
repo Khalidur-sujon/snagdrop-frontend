@@ -7,6 +7,7 @@ import { CampaignList } from "@/features/campaigns/campaign-list";
 import { CreateCampaignModal } from "@/features/campaigns/create-campaign-modal";
 import { useCampaigns } from "@/features/campaigns/use-campaigns";
 import { ActionButton } from "@/components/ui/action-button";
+import { ActiveCampaignsSummary } from "@/features/campaigns/active-campaigns-summary";
 
 export default function DashboardPage() {
 	const { campaigns, summary, isLoading, isError, refetch } = useCampaigns();
@@ -68,35 +69,8 @@ export default function DashboardPage() {
 				</div>
 			</div>
 
-			{/* Summary Metrics */}
-			<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-				<div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-					<p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-						Active Campaigns
-					</p>
-					<p className="mt-2 font-mono text-2xl font-extrabold text-slate-900">
-						{summary.totalCampaigns}
-					</p>
-				</div>
-
-				<div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-					<p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-						Total Claimed
-					</p>
-					<p className="mt-2 font-mono text-2xl font-extrabold text-slate-900">
-						{summary.totalClaimed}
-					</p>
-				</div>
-
-				<div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-					<p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-						Redeemed at Counter
-					</p>
-					<p className="mt-2 font-mono text-2xl font-extrabold text-[#059669]">
-						{summary.totalRedeemed}
-					</p>
-				</div>
-			</div>
+			{/* Summary */}
+			<ActiveCampaignsSummary />
 
 			{/* Create Campaign Modal */}
 			<CreateCampaignModal
