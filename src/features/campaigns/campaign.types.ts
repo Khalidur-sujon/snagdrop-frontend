@@ -44,3 +44,9 @@ export interface LiveCampaignData {
 
 export type CreateCampaignResponse = Campaign;
 export type CampaignListResponse = Campaign[];
+
+export interface ActiveCampaignsSummary {
+	totalActiveCampaigns: number;
+	totalClaimed: number;
+	totalRedeemed: number;
+}

@@ -59,7 +59,7 @@ export function ActiveCampaignsSummaryView({
 			valueClassName: "text-slate-900",
 		},
 		{
-			label: "Redeemed at Counter",
+			label: "Total Redeemed",
 			value: data.totalRedeemed,
 			valueClassName: "text-[#059669]",
 		},

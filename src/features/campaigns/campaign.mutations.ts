@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+	ActiveCampaignsSummary,
 	Campaign,
 	CampaignListResponse,
 	CreateCampaignPayload,
@@ -10,6 +11,7 @@ import { campaignService } from "./campaign.service";
 export const campaignKeys = {
 	all: ["campaigns"] as const,
 	lists: () => [...campaignKeys.all, "list"] as const,
+	summary: () => [...campaignKeys.all, "summary"] as const,
 	detail: (id: string) => [...campaignKeys.all, "detail", id] as const,
 	publicBySlug: (slug: string) =>
 		[...campaignKeys.all, "public", slug] as const,
@@ -22,6 +24,22 @@ export function useCampaignsQuery() {
 			const res = await campaignService.getAll();
 			return res.data;
 		},
+	});
+}
+
+export function useActiveCampaignsSummary() {
+	return useQuery({
+		queryKey: campaignKeys.summary(),
+		queryFn: async () => {
+			const res = await campaignService.getSummary();
+			return res.data;
+		},
+		select: (data) => ({
+			totalCampaigns: data.totalActiveCampaigns,
+			totalClaimed: data.totalClaimed,
+			totalRedeemed: data.totalRedeemed,
+		}),
+		staleTime: 60 * 1000,
 	});
 }
 
@@ -51,6 +69,7 @@ export function useCreateCampaignMutation() {
 		},
 		onSuccess: ({ campaign }) => {
 			queryClient.invalidateQueries({ queryKey: campaignKeys.lists() });
+			queryClient.invalidateQueries({ queryKey: campaignKeys.summary() });
 
 			if (campaign?.id) {
 				queryClient.invalidateQueries({

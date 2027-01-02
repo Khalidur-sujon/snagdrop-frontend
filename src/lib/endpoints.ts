@@ -8,6 +8,7 @@ export const API_ENDPOINTS = {
 		PUBLIC_BY_SLUG: (slug: string) =>
 			`/campaigns/public/${encodeURIComponent(slug)}`,
 		LIST: "/campaigns",
+		SUMMARY: "/campaigns/summary",
 		BY_ID: (id: string) => `/campaigns/${encodeURIComponent(id)}`,
 		CREATE: "/campaigns",
 	},

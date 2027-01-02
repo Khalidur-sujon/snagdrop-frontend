@@ -1,20 +1,13 @@
-// src/features/campaigns/active-campaigns-summary.tsx
 "use client";
 
 import React from "react";
 import { ActiveCampaignsSummaryView } from "./active-campaigns-summary-view";
+import { useActiveCampaignsSummary } from "./campaign.mutations";
 
 export function ActiveCampaignsSummary() {
-	// const { data, isLoading, isError, refetch } = useActiveCampaignsSummary();
+	const { data, isLoading, isError, refetch } = useActiveCampaignsSummary();
 
-	const data = {
-		totalCampaigns: 4,
-		totalClaimed: 18,
-		totalRedeemed: 20000,
-	};
-	const isLoading = false;
-	const isError = false;
-	const refetch = () => {};
+	console.log("data---->", data);
 
 	return (
 		<ActiveCampaignsSummaryView
