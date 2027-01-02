@@ -7,8 +7,6 @@ import { useActiveCampaignsSummary } from "./campaign.mutations";
 export function ActiveCampaignsSummary() {
 	const { data, isLoading, isError, refetch } = useActiveCampaignsSummary();
 
-	console.log("data---->", data);
-
 	return (
 		<ActiveCampaignsSummaryView
 			data={data}
